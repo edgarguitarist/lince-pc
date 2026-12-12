@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lince</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="cabecera">
+    <img class="logo" src="../../images/48.png" alt="" width="32" height="32">
+    <h1>Lince</h1>
+    <span id="estado" class="pastilla pastilla-gris" role="status">Conectando…</span>
+  </header>
+
+  <div id="aviso" class="aviso" role="alert" hidden></div>
+  <div id="aviso-pagina" class="aviso-pagina" hidden></div>
+
+  <section id="token" class="bloque" hidden>
+    <p class="nota">Pega el token del servidor. Lo muestra la ventana de <code>lince.exe</code> al abrirse.</p>
+    <form id="form-token" class="fila">
+      <input id="campo-token" type="password" autocomplete="off" spellcheck="false" placeholder="Token de Lince">
+      <button type="submit" class="boton boton-principal">Guardar</button>
+    </form>
+  </section>
+
+  <section id="analizar" class="bloque">
+    <button id="btn-analizar" class="boton boton-principal boton-ancho" type="button" hidden>Analizar esta página</button>
+    <p id="url-actual" class="url-actual" hidden></p>
+    <div id="cargando" class="cargando" hidden><span class="giro"></span> Analizando…</div>
+    <div id="resultado"></div>
+  </section>
+
+  <section id="sec-detectados" class="bloque" hidden>
+    <button id="plegar-detectados" type="button" class="cab-plegable" aria-expanded="true" aria-controls="detectados">
+      <span class="titulo-seccion">Detectados en esta página <span id="n-detectados" class="contador"></span></span>
+      <span class="chevron" aria-hidden="true">▾</span>
+    </button>
+    <ul id="detectados" class="lista"></ul>
+  </section>
+
+  <section id="sec-descargas" class="bloque" hidden>
+    <div class="cab-seccion">
+      <h2>Descargas</h2>
+      <button id="limpiar" type="button" class="boton boton-texto boton-chico" hidden title="Quita de la lista las terminadas. Los archivos no se borran.">Limpiar terminadas</button>
+    </div>
+    <ul id="descargas" class="lista"></ul>
+  </section>
+
+  <label class="nota" title="Con esto encendido, un script de la página (p. ej. Claude in Chrome) puede pedirle a Lince que analice o baje los videos de esa misma página.">
+    <input id="puente" type="checkbox"> Puente para Claude en la página
+  </label>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

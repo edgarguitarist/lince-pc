@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Lince",
+  "version": "0.1.0",
+  "description": "Descarga videos y audio de casi cualquier sitio, con descarga multihilo. Usa Lince para PC (lince.exe) como motor y, si no está, baja desde el propio navegador.",
+  "permissions": [
+    "contextMenus",
+    "cookies",
+    "storage",
+    "webRequest",
+    "downloads",
+    "offscreen",
+    "declarativeNetRequestWithHostAccess",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["src/puente-pagina.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Lince",
+    "default_icon": {
+      "128": "images/128.png"
+    }
+  },
+  "icons": {
+    "48": "images/48.png",
+    "128": "images/128.png"
+  }
+}
