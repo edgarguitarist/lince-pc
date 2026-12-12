@@ -9,7 +9,7 @@ import os from 'os'
 import path from 'path'
 import { DATOS } from './rutas-datos.js'
 
-export const VERSION = '1.0.0'
+export const VERSION = '1.1.0'
 export const PUERTO = parseInt(process.env.LINCE_PORT, 10) || 4321
 
 export const CARPETA = process.env.LINCE_FOLDER || path.join(os.homedir(), 'Downloads', 'Lince')

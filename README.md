@@ -30,6 +30,24 @@ Hay también una [versión para Android](https://github.com/edgarguitarist/lince
 Las descargas van a `Descargas\Lince`. Los datos (token, historial, programas) viven en
 `%LOCALAPPDATA%\Lince`.
 
+## Usarlo desde Claude (MCP)
+
+`lince.exe mcp` es un servidor [MCP](https://modelcontextprotocol.io) con tres herramientas:
+`lince_analizar` (qué videos hay en una página), `lince_descargar` (los pone en la cola, con tope
+de calidad y saltando los ya bajados) y `lince_progreso`. Necesita `lince.exe` abierto aparte.
+
+Claude Code:
+
+```powershell
+claude mcp add lince -- "C:\ruta\a\lince.exe" mcp
+```
+
+Claude Desktop (`claude_desktop_config.json`):
+
+```json
+{ "mcpServers": { "lince": { "command": "C:\\ruta\\a\\lince.exe", "args": ["mcp"] } } }
+```
+
 ## Opciones
 
 Variables de entorno, todas opcionales:
@@ -52,7 +70,7 @@ Requiere [Bun](https://bun.sh).
 ```powershell
 cd servidor
 bun install
-bun main.js        # servidor
+bun main.js        # servidor (bun main.js mcp: servidor MCP)
 bun test           # pruebas
 bun run build      # dist\lince.exe
 ```
